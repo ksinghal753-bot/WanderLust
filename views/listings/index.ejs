@@ -8,6 +8,11 @@
 <body>
     <h3>All Listings</h3>
 
+    <!--to create new listing-->
+    <form method="GET" action="/listings/new">
+        <button>Create New Listing</button>
+    </form>
+
     <!--Show all listings-->
     <ul>
         <% for(let listing of allListings) { %>
