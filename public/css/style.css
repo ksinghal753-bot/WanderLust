@@ -108,6 +108,16 @@ body {
     height: 30vh;
 }
 
+img.show-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 60vh;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
 .btns {
     display: flex;
 }
@@ -120,4 +130,38 @@ body {
 .btn {
     background-color: black;
     color: whitesmoke;
+}
+
+.listings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.listing-card {
+  text-decoration: none;
+  color: inherit;
+}
+
+.listing-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;      /* same shape for every image */
+  object-fit: cover;        /* crops instead of stretching */
+  border-radius: 1rem;
+}
+
+.listing-card p {
+  margin: 0.25rem 0 0;
+}
+
+.listing-title {
+  font-weight: 700;
+}
+
+/* tablets and phones */
+@media (max-width: 900px) {
+  .listings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 576px) {
+  .listings-grid { grid-template-columns: 1fr; }
 }
