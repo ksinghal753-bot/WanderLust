@@ -7,9 +7,9 @@
 
 <!--Creating images as cards-->
 
-<div class="listings-grid">
+<div class="listings-grid" >
     <% for(let listing of allListings) { %>
-            <a href="/listings/<%= listing._id %>" class="listing-card">
+            <a href="/listings/<%= listing._id %>" class="listing-card" >
                 <!--<div class="card col">-->
                     <img src="<%= listing.image.url %>" alt="listing_image" />
                 
