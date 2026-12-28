@@ -4,7 +4,7 @@
     <div class="col-8 offset-3">
         <!--Sowing all listing's details-->
         <br>
-        <h3>Listing Details : </h3>
+        <h3><%= listing.title %></h3>
         <br>
     </div>
 
@@ -14,7 +14,6 @@
         <div class="card-body">
             <p class="card-text">
                 <br>
-                <b><%= listing.title %></b><br>
                 <%= listing.description %><br>
                 &#8377; <%= listing.price.toLocaleString("en-IN") %><br>
                 <%= listing.location %><br>
@@ -37,4 +36,29 @@
         <br>
     </div>
     <br>
+
+    <!--Form for Reviews-->
+    <div class="col-8 offset-3">
+        <br><hr>
+        <h4>Leave a Review</h4>
+        <br>
+        <form method="POST" action="/listings/<%= listing.id %>/reviews" novalidate data-bs-validate>
+            <div class="mb-3">
+                <label for="rating" class="form-label">Rating</label>
+                <input type="range" min="1" max="5" id="rating" name="review[rating]" class="form-range" />
+            </div>
+            <div class="mb-3 mt-3">
+                <label for="comment" class="form-label">Comment</label>
+                <textarea name="review[comment]" id="comment" cols="30" rows="5" class="form-control" required></textarea>
+                
+                <div class="invalid-feedback">
+                    Please add some comments for review!
+                </div>
+                
+                <br>
+            </div>
+            <button class="btn btn-outline-dark">Submit</button>
+        </form>
+        <br>
+    </div>
 </div>
