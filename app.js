@@ -7,7 +7,7 @@ const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsync.js");
 const ExpressError = require("./utils/ExpressError.js");
-const {listingSchema} = require("./schema.js");
+const { listingSchema, reviewSchema } = require("./schema.js");
 const Review = require("./models/review.js");
 
 
@@ -47,6 +47,18 @@ const validateListing = (req, res, next) =>{
     }
 };
 
+//Validation of Reviews using middlewares
+const validateReview = (req, res, next) =>{
+    let {error} = reviewSchema.validate(req.body);
+    if (error) {
+        let errMsg = error.details.map((el) => el.message).join(",");
+        new ExpressError(400, errMsg);
+    } else {
+        next();
+    }
+};
+
+
 //Index Route
 app.get("/listings", wrapAsync(async (req, res) => {
     const allListings = await Listing.find({});
@@ -61,7 +73,7 @@ app.get("/listings/new", (req, res) => {
 //Show Route
 app.get("/listings/:id", wrapAsync(async (req, res) => {
     let { id } = req.params;
-    const listing = await Listing.findById(id);
+    const listing = await Listing.findById(id).populate("reviews");
     res.render("listings/show.ejs", { listing });
 }));
 
@@ -103,7 +115,7 @@ app.delete("/listings/:id", wrapAsync(async (req, res) =>{
 
 //Review 
 //Post Route
-app.post("/listings/:id/reviews", async(req, res) => {
+app.post("/listings/:id/reviews", validateReview, wrapAsync(async (req, res) => {
     let listing = await Listing.findById(req.params.id);
     let newReview = new Review(req.body.review);
 
@@ -115,7 +127,7 @@ app.post("/listings/:id/reviews", async(req, res) => {
     //console.log("new review saved");
     //res.send("new review saved");
     res.redirect(`/listings/${listing._id}`);
-});
+}));
 
 //Sample url
 /*
