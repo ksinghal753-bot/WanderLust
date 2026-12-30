@@ -22,6 +22,7 @@
 
     <br>
 
+    <% if (currUser && listing.owner._id.equals(currUser._id)) { %>
     <!--Authorization for rdit and delete-->
         <div class="btns">
             <!--Update button-->
@@ -34,9 +35,10 @@
             </form>
             <br>
         </div>
-    
+    <% } %>
 
     <!--Form for Reviews-->
+    <% if (currUser) { %>
     <div class="col-8 offset-3">
         <br><hr>
         <h4>Leave a Review</h4>
@@ -58,6 +60,7 @@
             </div>
             <button class="btn btn-outline-dark">Submit</button>
         </form>
+        <% } %>
         <br>
 
         <hr />
@@ -67,7 +70,7 @@
             <% for(review of listing.reviews) { %>
                 <div class="card col-5 ms-3 ps-4 mb-3">
                     <div class="card-body">
-                        <h4 class="card-title"> Jane Doe</h4>
+                        <h5 class="card-title"><u>@<%= review.author.username %></u></h5>
                         <p class="card-text"> <%= review.comment %></p>
                         <p class="card-text"> Rating: <%= review.rating %> stars</p>
                     </div>
