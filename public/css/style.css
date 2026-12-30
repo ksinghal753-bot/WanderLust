@@ -132,6 +132,10 @@ img.show-img {
     color: whitesmoke;
 }
 
+.success-btn {
+    background-color: green;
+}
+
 .listings-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
