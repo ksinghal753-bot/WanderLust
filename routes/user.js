@@ -2,12 +2,13 @@ const express = require("express");
 const router = express.Router();
 const User = require("../models/user.js");
 const wrapAsync = require("../utils/wrapAsync.js");
-
+const passport = require("passport");
 
 router.get("/signup", (req, res) => {
     res.render("users/signup.ejs");
 });
 
+//SignUp Form
 router.post("/signup", wrapAsync(async(req, res) => {
     try {
         let { username, email, password } = req.body;
@@ -21,5 +22,28 @@ router.post("/signup", wrapAsync(async(req, res) => {
         res.redirect("/signup");
     }
 }));
+
+//Login Form
+router.get("/login", (req, res) => {
+    res.render("users/login.ejs");
+});
+
+//First Authenticating the User 
+router.post("/login", 
+    passport.authenticate("local", { 
+        failureRedirect: "/login", 
+        failureFlash: true 
+    }), 
+    wrapAsync(
+        async (req, res) => {
+    try {
+        req.flash("success", "Welcome back to WanderLust!");
+        res.redirect("/listings");
+    } catch (error) {
+        req.flash("error", error.message);
+        res.redirect("/login");
+    }
+}));
+
 
 module.exports = router;
