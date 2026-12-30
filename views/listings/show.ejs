@@ -22,18 +22,19 @@
 
     <br>
 
-    <div class="btns">
-        <!--Update button-->
-        <a href="/listings/<%= listing._id %>/edit" class="btn btn-dark col-1 offset-3 edit-btn">Edit</a>
+    <!--Authorization for rdit and delete-->
+        <div class="btns">
+            <!--Update button-->
+            <a href="/listings/<%= listing._id %>/edit" class="btn btn-dark col-1 offset-3 edit-btn">Edit</a>
 
-        <!--Delete button-->
+            <!--Delete button-->
         
-        <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
-            <button class="btn btn-dark col-20 offset-5">Delete</button>
-        </form>
-        <br>
-    </div>
-    <br>
+            <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
+                <button class="btn btn-dark col-20 offset-5">Delete</button>
+            </form>
+            <br>
+        </div>
+    
 
     <!--Form for Reviews-->
     <div class="col-8 offset-3">
