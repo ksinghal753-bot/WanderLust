@@ -1,4 +1,5 @@
 module.exports.isLoggedIn = (req, res, next) => {
+    console.log(req.user);
     //Authenticating the user
     if (!req.isAuthenticated()) {
         req.flash("error", "You must be logged in!");
