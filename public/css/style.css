@@ -169,3 +169,18 @@ img.show-img {
 @media (max-width: 576px) {
   .listings-grid { grid-template-columns: 1fr; }
 }
+
+/*review stars*/
+/* Form stars */
+.star-rating input { position: absolute; opacity: 0; }
+.star-rating label { font-size: 0; color: #bbb; cursor: pointer; }
+.star-rating label::before { content: "★"; font-size: 28px; margin-right: 4px; }
+
+.star-rating:not(:hover) label:has(~ input:checked),
+.star-rating:not(:hover) input:not(.input-no-rate):checked + label,
+.star-rating label:hover,
+.star-rating label:has(~ label:hover) { color: #000; }
+
+/* All Reviews stars */
+.starability-result { zoom: 0.7; }
+.starability-result::after { filter: brightness(0); }
