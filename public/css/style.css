@@ -184,3 +184,9 @@ img.show-img {
 /* All Reviews stars */
 .starability-result { zoom: 0.7; }
 .starability-result::after { filter: brightness(0); }
+
+/* Map */
+#map { 
+    height: 400px;
+    width: 800px;
+}
