@@ -7,9 +7,25 @@ const geocodingClient = mbxGeocoding({ accessToken: mapToken });
 
 
 //Index
+/*
 module.exports.index = async (req, res) => {
     const allListings = await Listing.find({});
     res.render("listings/index.ejs", { allListings });
+};
+*/
+//Index
+module.exports.index = async (req, res) => {
+  const q = typeof req.query.q === "string" ? req.query.q.trim() : "";
+  let filter = {};
+
+  if (q) {
+    const safe = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const regex = new RegExp(safe, "i");
+    filter = { $or: [{ title: regex }, { location: regex }, { country: regex }] };
+  }
+
+  const allListings = await Listing.find(filter);
+  res.render("listings/index.ejs", { allListings });
 };
 
 //New

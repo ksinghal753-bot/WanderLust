@@ -83,12 +83,12 @@ body {
 
 /* Card Effect */
 .card-img-overlay {
-    opacity: 0;
+    opacity: 1;
 }
 
 .card-img-overlay:hover {
     background-color: white;
-    opacity: 0.2;
+    opacity: 0.7;
 }
 
 /*New Page*/
@@ -190,3 +190,91 @@ img.show-img {
     height: 400px;
     width: 800px;
 }
+
+/* Filter */
+/* Tablet screens */
+@media (max-width: 991px) {
+    #filters {
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .form-field {
+        margin-left: 0;
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 576px) {
+    #filters {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px 10px;
+    }
+
+    .filter {
+        width: 100%;
+    }
+
+    .filter p {
+        font-size: 13px;
+    }
+
+    .form-field {
+        grid-column: 1 / -1;
+        justify-content: center;
+    }
+}
+
+
+/*Individual categories */
+/*
+.filter {
+    text-align: center;
+    opacity: 0.7;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.filter:hover {
+    opacity: 1;
+}
+
+.filter i {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.filter p {
+    font-size: 16px;
+    margin: 0;
+    white-space: nowrap;
+}
+    */
+
+/* Tax toggle */
+/*
+.form-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+.form-field label {
+    margin: 0;
+    cursor: pointer;
+}
+
+.form-field .form-check {
+    margin: 0;
+}
+
+.form-field .form-check-input {
+    cursor: pointer;
+    width: 2.5em;
+    height: 1.25em;
+}
+*/
+
