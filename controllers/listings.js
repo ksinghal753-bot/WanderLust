@@ -32,13 +32,17 @@ module.exports.showListing = async (req, res) => {
 
 //Create
 module.exports.createListing = async (req, res, next) => {
+
+        let url = req.file.path;
+        let filename = req.file.filename;
+        //console.log(url, "..", filename);
     //try {
         //let { title, description, image, price, location, country } = req.body;
         //let listing = req.body.listing;
-        const newListing = new Listing(req.body.listing);
-
-        newListing.owner = req.user._id;
         
+        const newListing = new Listing(req.body.listing);
+        newListing.owner = req.user._id;
+        newListing.image = { url, filename };
         await newListing.save();
 
         //creating flash

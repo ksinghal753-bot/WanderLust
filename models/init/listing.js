@@ -11,14 +11,8 @@ const listingSchema = new Schema({
     description: String,
 
     image: {
-        filename: {
-            type: String,
-            default: "listingimage",
-        },
-        url: {
-           type: String,
-        default: "https://unsplash.com/photos/wooden-chapel-in-forest-below-cliff--XlXpAZI_KY", 
-        }
+        url: String,
+        filename: String,
     },
     price: Number,
     location: String,
